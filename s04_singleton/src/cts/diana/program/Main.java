@@ -1,8 +1,11 @@
 package cts.diana.program;
 
-import cts.diana.eagerinitialization.Masa;
-import cts.diana.eagerinitialization.Ospatar;
-import cts.diana.eagerinitialization.Restaurant;
+import cts.diana.eagerInitialization.Masa;
+import cts.diana.eagerInitialization.Ospatar;
+import cts.diana.eagerInitialization.Restaurant;
+import cts.diana.lazyInitialization.MasaLazy;
+import cts.diana.lazyInitialization.OspatarLazy;
+import cts.diana.lazyInitialization.RestaurantLazy;
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
@@ -22,5 +25,17 @@ public class Main {
 
         ospatar1.afisareMese();
         ospatar2.afisareMese();
+        System.out.println("\n");
+
+        RestaurantLazy restaurantLazy = RestaurantLazy.getInstance();
+        restaurantLazy.addMasa(new MasaLazy(1));
+        restaurantLazy.addMasa(new MasaLazy(2));
+
+        OspatarLazy ospatarLazy1 = new OspatarLazy("Maria");
+        OspatarLazy ospatarLazy2 = new OspatarLazy("Cristi");
+        ospatarLazy1.preluareClient(1);
+        //ospatarLazy2.preluareClient(2);
+        ospatarLazy1.afisareMese();
+        //ospatarLazy2.afisareMese();
     }
 }
